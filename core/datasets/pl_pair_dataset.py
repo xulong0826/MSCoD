@@ -310,7 +310,7 @@ class PocketLigandPairDatasetFeaturized(Dataset):
         else:
             print(f'reading data from {self.transformed_path}...')
             tic = time()
-            tr_data = torch.load(self.transformed_path)
+            tr_data = torch.load(self.transformed_path, weights_only=False)
             toc = time()
             print(f'{toc - tic} elapsed')
             self.train_data, self.test_data = tr_data['train'], tr_data['test']
